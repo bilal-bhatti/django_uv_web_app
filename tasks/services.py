@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import requests
 from django.conf import settings
 from django.db.models import Count, Q
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 from rest_framework.renderers import JSONRenderer
 
 from .models import Task
@@ -37,11 +37,10 @@ class WebhookNotifier:
         renderer = JSONRenderer()
         task_json = json.loads(renderer.render(serializer.data))
 
-        # force_text was renamed to force_str in Django 4.0 (removed fully
-        # in 5.0). Forcing a string here guarantees the event name is a
-        # native str even if callers pass bytes/lazy translations.
+        # force_str guarantees the event name is a native str even if
+        # callers pass bytes/lazy translations.
         payload = {
-            "event": force_text(event),
+            "event": force_str(event),
             "task": task_json,
             "timestamp": datetime.now(tz=timezone.utc).isoformat(),
         }
