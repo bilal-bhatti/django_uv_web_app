@@ -1,4 +1,4 @@
-from django.conf.urls import url
+from django.urls import re_path
 
 from . import views
 
@@ -7,16 +7,16 @@ from . import views
 # past Django 4.2 — note the <int:task_id> converters have to be
 # reintroduced (they were dropped to get regex named groups here).
 urlpatterns = [
-    url(r"^$", views.index, name="index"),
-    url(r"^add/$", views.add_task, name="add_task"),
-    url(r"^edit/(?P<task_id>\d+)/$", views.edit_task, name="edit_task"),
-    url(r"^toggle/(?P<task_id>\d+)/$", views.toggle_task, name="toggle_task"),
-    url(r"^delete/(?P<task_id>\d+)/$", views.delete_task, name="delete_task"),
-    url(r"^stats/$", views.stats, name="stats"),
-    url(r"^inspiration/$", views.inspiration, name="inspiration"),
-    url(r"^api/tasks/$", views.api_tasks, name="api_tasks"),
-    url(r"^api/tasks/(?P<task_id>\d+)/$", views.api_task_detail, name="api_task_detail"),
-    url(r"^api/analytics/$", views.api_analytics, name="api_analytics"),
-    url(r"^api/import/$", views.api_import_tasks, name="api_import_tasks"),
-    url(r"^api/sync-dashboard/$", views.api_sync_dashboard, name="api_sync_dashboard"),
+    re_path(r"^$", views.index, name="index"),
+    re_path(r"^add/$", views.add_task, name="add_task"),
+    re_path(r"^edit/(?P<task_id>\d+)/$", views.edit_task, name="edit_task"),
+    re_path(r"^toggle/(?P<task_id>\d+)/$", views.toggle_task, name="toggle_task"),
+    re_path(r"^delete/(?P<task_id>\d+)/$", views.delete_task, name="delete_task"),
+    re_path(r"^stats/$", views.stats, name="stats"),
+    re_path(r"^inspiration/$", views.inspiration, name="inspiration"),
+    re_path(r"^api/tasks/$", views.api_tasks, name="api_tasks"),
+    re_path(r"^api/tasks/(?P<task_id>\d+)/$", views.api_task_detail, name="api_task_detail"),
+    re_path(r"^api/analytics/$", views.api_analytics, name="api_analytics"),
+    re_path(r"^api/import/$", views.api_import_tasks, name="api_import_tasks"),
+    re_path(r"^api/sync-dashboard/$", views.api_sync_dashboard, name="api_sync_dashboard"),
 ]

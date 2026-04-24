@@ -1,12 +1,11 @@
 import json
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 
 from django.conf import settings
 from django.http import JsonResponse
 from django.utils.deprecation import MiddlewareMixin
-from django.utils.timezone import utc  # removed in Django 5.0 — use datetime.timezone.utc
 
 import requests
 
@@ -18,7 +17,7 @@ class RequestTimingMiddleware(MiddlewareMixin):
 
     def process_request(self, request):
         request._start_time = time.monotonic()
-        request._request_timestamp = datetime.now(tz=utc)
+        request._request_timestamp = datetime.now(tz=timezone.utc)
 
     def process_response(self, request, response):
         start = getattr(request, "_start_time", None)
@@ -43,7 +42,7 @@ class RequestTimingMiddleware(MiddlewareMixin):
             "method": request.method,
             "path": request.path,
             "duration_ms": round(duration_ms),
-            "timestamp": datetime.now(tz=utc).isoformat(),
+            "timestamp": datetime.now(tz=timezone.utc).isoformat(),
         }
         try:
             requests.post(webhook_url, json=payload, timeout=2)
